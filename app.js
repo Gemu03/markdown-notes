@@ -22,10 +22,15 @@ function parseMarkdown(text) {
     // links
     html = html.replace(/\[(.*?)\]\((.*?)\)/gim, '<a href="$2">$1</a>');
 
+    // codigo en linea
+    html = html.replace(/`(.*?)`/gim, "<code>$1</code>");
+
+    // citas
+    html = html.replace(/^\> (.*$)/gim, "<blockquote>$1</blockquote>");
+
     return html;
 }
 
 editor.addEventListener("keyup", function () {
-    console.log("texto cambiado");
     preview.innerHTML = parseMarkdown(editor.value);
 });
