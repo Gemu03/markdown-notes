@@ -28,6 +28,11 @@ function parseMarkdown(text) {
     // citas
     html = html.replace(/^\> (.*$)/gim, "<blockquote>$1</blockquote>");
 
+    // listas (cada linea que empieza con - o * la paso a <li>)
+    html = html.replace(/^\s*[\-\*] (.*$)/gim, "<li>$1</li>");
+    // envuelvo los grupos de <li> seguidos en un <ul>
+    html = html.replace(/(<li>.*<\/li>)/gims, "<ul>$1</ul>");
+
     return html;
 }
 
