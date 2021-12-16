@@ -33,6 +33,9 @@ function parseMarkdown(text) {
     // envuelvo los grupos de <li> seguidos en un <ul>
     html = html.replace(/(<li>.*<\/li>)/gims, "<ul>$1</ul>");
 
+    // saltos de linea -> <br> (si no, todo el texto sale pegado)
+    html = html.replace(/\n$/gim, "<br />");
+
     return html;
 }
 
