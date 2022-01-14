@@ -21,9 +21,20 @@ function load() {
     }
 }
 
-editor.addEventListener("keyup", function () {
+// pequeña funcion de debounce para no estar guardando en cada tecla
+function debounce(fn, delay) {
+    var timer;
+    return function () {
+        clearTimeout(timer);
+        timer = setTimeout(fn, delay);
+    };
+}
+
+var saveDebounced = debounce(save, 400);
+
+editor.addEventListener("input", function () {
     render();
-    save();
+    saveDebounced();
 });
 
 // al abrir la pagina cargo lo que tenia guardado
