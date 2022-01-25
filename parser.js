@@ -9,6 +9,12 @@ function parseMarkdown(text) {
     html = html.replace(/^## (.*$)/gim, "<h2>$1</h2>");
     html = html.replace(/^# (.*$)/gim, "<h1>$1</h1>");
 
+    // listas (lo hago antes que la cursiva para que el "* " del inicio no se
+    // confunda con un <em>). solo uso "-" para evitar el choque con el asterisco
+    html = html.replace(/^\s*\- (.*$)/gim, "<li>$1</li>");
+    // envuelvo los grupos de <li> seguidos en un <ul>
+    html = html.replace(/(<li>.*<\/li>)/gims, "<ul>$1</ul>");
+
     // negrita y cursiva
     html = html.replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>");
     html = html.replace(/\*(.*?)\*/gim, "<em>$1</em>");
@@ -24,11 +30,6 @@ function parseMarkdown(text) {
 
     // citas
     html = html.replace(/^\> (.*$)/gim, "<blockquote>$1</blockquote>");
-
-    // listas (cada linea que empieza con - o * la paso a <li>)
-    html = html.replace(/^\s*[\-\*] (.*$)/gim, "<li>$1</li>");
-    // envuelvo los grupos de <li> seguidos en un <ul>
-    html = html.replace(/(<li>.*<\/li>)/gims, "<ul>$1</ul>");
 
     // saltos de linea -> <br> (si no, todo el texto sale pegado)
     html = html.replace(/\n$/gim, "<br />");
