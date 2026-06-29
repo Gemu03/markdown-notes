@@ -12,6 +12,8 @@
 
 **[🌐 Live Demo](https://mdnotes.giovanni-moreno.com)** · Built by [Giovanni Moreno](https://giovanni-moreno.com)
 
+<img src="docs/screenshot.webp" alt="Markdown Notes — live preview editor" width="800" />
+
 </div>
 
 ---
